@@ -90,4 +90,28 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'EN' }));
     expect(await screen.findByText('Items available in the latest ATP file.')).toBeInTheDocument();
   });
+
+  it('pre-selects FW26 once the data has loaded, then requests the filtered list', async () => {
+    const urls = [];
+    vi.stubGlobal('fetch', vi.fn((url) => {
+      urls.push(String(url));
+      const body = String(url).startsWith('/api/status') ? { lastImport: null }
+        : { items: [], total: 0, page: 1, pageSize: 48, facets: { season: [{ value: 'FW27', count: 2 }, { value: 'FW26', count: 5 }] } };
+      return Promise.resolve({ ok: true, json: async () => body, headers: new Headers() });
+    }));
+    window.history.replaceState(null, '', '/?season=SS26&season=FW27'); // stale link: still starts on FW26
+    render(<App />);
+    expect(await screen.findByRole('button', { name: /Saison \(1\)/ })).toBeInTheDocument();
+    expect(urls.some((u) => u.includes('season=FW26'))).toBe(true);
+  });
+
+  it('toggles dark mode and remembers it', () => {
+    stubFetch();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Mode sombre' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(window.localStorage.getItem('atp-stock-theme')).toBe('dark');
+    fireEvent.click(screen.getByRole('button', { name: 'Mode sombre' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+  });
 });

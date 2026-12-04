@@ -17,9 +17,9 @@ export function validateFile(file) {
 
 const fmtSize = (b) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 const STATUS_STYLE = {
-  running: 'bg-blue-50 text-blue-700 border-blue-200',
-  success: 'bg-green-50 text-green-700 border-green-200',
-  failed: 'bg-red-50 text-red-700 border-red-200'
+  running: 'bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700',
+  success: 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800',
+  failed: 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800'
 };
 
 function Spinner() {
@@ -97,26 +97,26 @@ export default function Upload({ onImported = () => {} }) {
   };
 
   const current = history?.find((r) => r.status === 'success');
-  const banner = { error: 'bg-red-50 border-red-500 text-red-800', success: 'bg-green-50 border-green-500 text-green-800' };
+  const banner = { error: 'bg-red-50 dark:bg-red-900/30 border-red-500 text-red-800 dark:text-red-200', success: 'bg-green-50 dark:bg-green-900/30 border-green-500 text-green-800 dark:text-green-200' };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
         <h2 className="text-xl font-bold mb-1">{t('upload.title')}</h2>
-        <p className="text-sm text-gray-600">{t('upload.intro')}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-300">{t('upload.intro')}</p>
       </div>
 
-      <section aria-label={t('upload.current')} className="bg-white rounded-lg shadow-sm p-4 flex items-start gap-3">
+      <section aria-label={t('upload.current')} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 flex items-start gap-3">
         <span aria-hidden="true" className="mt-1 w-2.5 h-2.5 rounded-full bg-green-500" />
         <div>
-          <div className="text-xs uppercase tracking-wide text-gray-500">{t('upload.current')}</div>
+          <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('upload.current')}</div>
           {history === null && <div className="text-sm">{t('upload.loading')}</div>}
           {history && current && (
             <div className="text-sm">
               {t('upload.currentDetail', { name: current.filename, date: formatDate(current.finishedAt || current.startedAt), rows: current.rows })}
             </div>
           )}
-          {history && !current && <div className="text-sm text-gray-500">{t('upload.noCurrent')}</div>}
+          {history && !current && <div className="text-sm text-gray-500 dark:text-gray-400">{t('upload.noCurrent')}</div>}
         </div>
       </section>
 
@@ -124,7 +124,7 @@ export default function Upload({ onImported = () => {} }) {
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files[0]); }}
-        className={`bg-white border-2 border-dashed rounded-lg p-8 text-center transition ${dragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300'}`}
+        className={`bg-white dark:bg-gray-800 border-2 border-dashed rounded-lg p-8 text-center transition ${dragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/40' : 'border-gray-300 dark:border-gray-600'}`}
       >
         {busy ? (
           <div role="status" className="flex items-center justify-center gap-3 py-4">
@@ -133,16 +133,16 @@ export default function Upload({ onImported = () => {} }) {
           </div>
         ) : file ? (
           <div>
-            <div className="text-xs uppercase tracking-wide text-gray-500 mb-2">{t('upload.ready')}</div>
-            <div className="inline-flex items-center gap-3 border rounded-lg px-4 py-2 bg-gray-50 mb-3">
-              <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-gray-800 text-white uppercase">{file.name.split('.').pop()}</span>
+            <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{t('upload.ready')}</div>
+            <div className="inline-flex items-center gap-3 border rounded-lg px-4 py-2 bg-gray-50 dark:bg-gray-800 mb-3">
+              <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900 uppercase">{file.name.split('.').pop()}</span>
               <span className="font-medium">{file.name}</span>
-              <span className="text-sm text-gray-500">{fmtSize(file.size)}</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">{fmtSize(file.size)}</span>
             </div>
-            <p className="text-sm text-amber-700 mb-4">{t('upload.warn')}</p>
+            <p className="text-sm text-amber-700 dark:text-amber-400 mb-4">{t('upload.warn')}</p>
             <div className="flex justify-center gap-3">
               <button onClick={start} className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">{t('upload.import')}</button>
-              <button onClick={reset} className="px-5 py-2 bg-white border rounded-lg hover:bg-gray-50">{t('upload.cancel')}</button>
+              <button onClick={reset} className="px-5 py-2 bg-white dark:bg-gray-800 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">{t('upload.cancel')}</button>
             </div>
           </div>
         ) : (
@@ -151,7 +151,7 @@ export default function Upload({ onImported = () => {} }) {
             <button onClick={() => input.current.click()} className="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
               {t('upload.choose')}
             </button>
-            <p className="text-xs text-gray-500 mt-3">{t('upload.hint', { max: MAX_MB })}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">{t('upload.hint', { max: MAX_MB })}</p>
           </div>
         )}
         <input
@@ -172,10 +172,10 @@ export default function Upload({ onImported = () => {} }) {
 
       <section>
         <h3 className="font-semibold mb-2">{t('upload.history')}</h3>
-        <div className="bg-white rounded-lg shadow-sm overflow-x-auto">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-gray-500 border-b">
+              <tr className="text-left text-gray-500 dark:text-gray-400 border-b">
                 <th className="p-3">{t('upload.col.date')}</th>
                 <th>{t('upload.col.file')}</th>
                 <th>{t('upload.col.size')}</th>
@@ -187,7 +187,7 @@ export default function Upload({ onImported = () => {} }) {
             </thead>
             <tbody>
               {history === null && <tr><td className="p-3" colSpan={7}>{t('upload.loading')}</td></tr>}
-              {history?.length === 0 && <tr><td className="p-3 text-gray-500" colSpan={7}>{t('upload.none')}</td></tr>}
+              {history?.length === 0 && <tr><td className="p-3 text-gray-500 dark:text-gray-400" colSpan={7}>{t('upload.none')}</td></tr>}
               {history?.map((r) => {
                 const seconds = r.finishedAt ? Math.max(1, Math.round((new Date(r.finishedAt) - new Date(r.startedAt)) / 1000)) : null;
                 return (
@@ -200,7 +200,7 @@ export default function Upload({ onImported = () => {} }) {
                     <td className="py-3 pr-3">
                       <span className={`inline-block text-xs px-2 py-0.5 rounded-full border ${STATUS_STYLE[r.status]}`}>{t(`status.${r.status}`)}</span>
                       {r.status === 'failed' && (
-                        <div className="text-xs text-red-700 mt-1">{errorText(r.errorCode, r.errorParams, r.error)}</div>
+                        <div className="text-xs text-red-700 dark:text-red-400 mt-1">{errorText(r.errorCode, r.errorParams, r.error)}</div>
                       )}
                     </td>
                     <td className="pr-3 text-right">
@@ -210,7 +210,7 @@ export default function Upload({ onImported = () => {} }) {
                           download
                           aria-label={t('upload.download', { name: r.filename })}
                           title={t('upload.downloadShort')}
-                          className="inline-flex p-2 rounded hover:bg-gray-100 text-gray-600"
+                          className="inline-flex p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"
                         >
                           <DownloadIcon />
                         </a>

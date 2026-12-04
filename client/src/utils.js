@@ -17,12 +17,20 @@ export function pastedProductUrl(text) {
   return /^https?:\/\//i.test(url) && /NF0[0A][A-Z0-9]{4}/.test(url) ? url : null;
 }
 
+/** Public shop (CH, French) search for a model code: product pages need a slug we do not have. */
+export const shopSearchUrl = (code) => `https://www.thenorthface.com/fr-ch/search?q=${encodeURIComponent(code)}`;
+
 export const IMAGE_BASE = 'https://assets.thenorthface.eu/images/t_img';
 export function imageUrl(imageCode, width) {
   return `${IMAGE_BASE}/c_fill,f_auto,w_${width}/${imageCode}/x.jpg`;
 }
 
 export const FACET_KEYS = ['gender', 'categoryGroup', 'category', 'collection', 'season', 'color', 'size'];
+
+/** The only season that can be ordered for now (shown by default, users can override). */
+export const ORDERABLE_SEASON = 'FW26';
+
+export const DEFAULT_SORT = 'stock';
 
 export const GENDERS = ['Mens', 'Womens', 'Kids', 'Unisex'];
 

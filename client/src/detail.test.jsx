@@ -86,4 +86,11 @@ describe('ProductDetail copy button', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Copy all information for NF0A8CV0S9B1003 (JSON)' }));
     expect(await screen.findByText('Copied ✓')).toBeInTheDocument();
   });
+
+  it('links to the shop search for the model, or to the pasted URL when it is this model', async () => {
+    open({});
+    const link = await screen.findByRole('link', { name: /boutique The North Face/ });
+    expect(link).toHaveAttribute('href', 'https://www.thenorthface.com/fr-ch/search?q=NF0A8CV0');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
 });

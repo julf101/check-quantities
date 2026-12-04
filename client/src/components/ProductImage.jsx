@@ -38,7 +38,7 @@ export default function ProductImage({ code, width = 300, alt, className = '' })
     <div
       role="img"
       aria-label={alt}
-      className={`flex items-center justify-center bg-gray-200 text-gray-400 ${src === undefined ? 'animate-pulse' : ''} ${className}`}
+      className={`flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-400 dark:text-gray-500 ${src === undefined ? 'animate-pulse' : ''} ${className}`}
     >
       {src === null && <span className="text-xs">{t('card.noImage')}</span>}
     </div>
