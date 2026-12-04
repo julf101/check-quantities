@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { fetchModel } from '../api.js';
-import { formatSize, valueLabel } from '../utils.js';
+import { formatSize, shopSearchUrl, valueLabel } from '../utils.js';
 import { useI18n } from '../i18n/index.jsx';
 import ProductImage from './ProductImage.jsx';
 
@@ -15,7 +15,7 @@ export function CopyButton({ text, label, title }) {
     } catch { /* clipboard unavailable */ }
   };
   return (
-    <button onClick={copy} aria-label={label} title={title} className="text-xs px-2 py-1 border rounded hover:bg-gray-50">
+    <button onClick={copy} aria-label={label} title={title} className="text-xs px-2 py-1 border rounded hover:bg-gray-50 dark:hover:bg-gray-700">
       {done ? t('detail.copied') : t('detail.copy')}
     </button>
   );
@@ -63,11 +63,11 @@ export default function ProductDetail({ code, focus = {}, productUrl = null, onC
       <div
         role="dialog"
         aria-label={t('detail.title')}
-        className="bg-white rounded-lg shadow-xl w-full max-w-4xl my-8 p-6 relative"
+        className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-4xl my-8 p-6 relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} aria-label={t('detail.close')} className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-700">×</button>
-        {error && <p className="text-red-700">{t('detail.error')}</p>}
+        <button onClick={onClose} aria-label={t('detail.close')} className="absolute top-3 right-4 text-2xl text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200">×</button>
+        {error && <p className="text-red-700 dark:text-red-400">{t('detail.error')}</p>}
         {!model && !error && <p>{t('detail.loading')}</p>}
         {model && color && (
           <div className="grid md:grid-cols-2 gap-6">
@@ -79,7 +79,7 @@ export default function ProductDetail({ code, focus = {}, productUrl = null, onC
                     key={c.code}
                     onClick={() => setColorCode(c.code)}
                     aria-pressed={c.code === colorCode}
-                    className={`w-16 rounded border-2 overflow-hidden bg-white text-center ${c.code === colorCode ? 'border-blue-500' : 'border-transparent'}`}
+                    className={`w-16 rounded border-2 overflow-hidden bg-white dark:bg-gray-800 text-center ${c.code === colorCode ? 'border-blue-500' : 'border-transparent'}`}
                     title={c.label}
                   >
                     <ProductImage code={c.imageCode} width={120} alt={c.label} className="w-full aspect-[4/5]" />
@@ -90,21 +90,31 @@ export default function ProductDetail({ code, focus = {}, productUrl = null, onC
             </div>
             <div>
               <h2 className="text-xl font-bold">{model.name}</h2>
-              <p className="text-sm text-gray-500 mb-1">{valueLabel('gender', model.gender, i18n)} · {valueLabel('categoryGroup', model.categoryGroup, i18n)} / {valueLabel('category', model.category, i18n)} · {model.season}</p>
-              <p className="text-sm">{t('detail.color')} : <strong>{color.label}</strong> <span className="text-gray-400">({color.code})</span></p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{valueLabel('gender', model.gender, i18n)} · {valueLabel('categoryGroup', model.categoryGroup, i18n)} / {valueLabel('category', model.category, i18n)} · {model.season}</p>
+              <p className="text-sm">{t('detail.color')} : <strong>{color.label}</strong> <span className="text-gray-400 dark:text-gray-500">({color.code})</span></p>
               <p className="text-sm mb-4">
-                {t('detail.colorStock')} : <strong className="text-green-700">{color.total}</strong>
-                {model.colors.length > 1 && <span className="text-gray-500"> · {t('detail.modelTotal', { count: model.colors.length })} : {model.total}</span>}
+                {t('detail.colorStock')} : <strong className="text-green-700 dark:text-green-400">{color.total}</strong>
+                {model.colors.length > 1 && <span className="text-gray-500 dark:text-gray-400"> · {t('detail.modelTotal', { count: model.colors.length })} : {model.total}</span>}
+              </p>
+              <p className="text-sm mb-4">
+                <a
+                  href={productUrl && productUrl.includes(model.code) ? productUrl : shopSearchUrl(model.code)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  {t('detail.shopLink')} ↗
+                </a>
               </p>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b">
+                  <tr className="text-left text-gray-500 dark:text-gray-400 border-b">
                     <th className="py-1">{t('detail.size')}</th><th>{t('detail.stock')}</th><th>{t('detail.material')}</th><th />
                   </tr>
                 </thead>
                 <tbody>
                   {color.sizes.map((s) => (
-                    <tr key={s.materialNumberId} className={`border-b last:border-0 ${s.materialNumberId === focus.materialNumberId ? 'bg-yellow-100' : ''}`}>
+                    <tr key={s.materialNumberId} className={`border-b last:border-0 ${s.materialNumberId === focus.materialNumberId ? 'bg-yellow-100 dark:bg-yellow-900/40' : ''}`}>
                       <td className="py-2 font-medium">{formatSize(s.size)}</td>
                       <td>{s.quantity}</td>
                       <td className="font-mono text-xs">{s.materialNumberId}</td>

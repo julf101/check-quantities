@@ -75,7 +75,7 @@ describe('FilterBar', () => {
   };
   const setup = (selected = {}, props = {}) => {
     const handlers = { onToggle: vi.fn(), onReplace: vi.fn(), onClear: vi.fn() };
-    render(<FilterBar facets={facets} selected={selected} currentSeasons={['FW27', 'SS27', 'FW26', 'SS26']} {...handlers} {...props} />);
+    render(<FilterBar facets={facets} selected={selected} {...handlers} {...props} />);
     return handlers;
   };
 
@@ -85,15 +85,10 @@ describe('FilterBar', () => {
     expect(h.onToggle).toHaveBeenCalledWith('gender', 'Womens');
   });
 
-  it('"Saisons actuelles" selects the four newest seasons, and clears them when active', () => {
-    const h = setup();
-    fireEvent.click(screen.getByRole('button', { name: 'Saisons actuelles' }));
-    expect(h.onReplace).toHaveBeenCalledWith('season', ['FW27', 'SS27', 'FW26', 'SS26']);
-  });
-
-  it('shows "Saisons actuelles" as active only when exactly those seasons are chosen', () => {
-    setup({ season: ['SS26', 'FW26', 'SS27', 'FW27'] });
-    expect(screen.getByRole('button', { name: 'Saisons actuelles' })).toHaveAttribute('aria-pressed', 'true');
+  it('shows the FW26-only ordering note next to the season filter, and no "current seasons" shortcut', () => {
+    setup();
+    expect(screen.getByRole('note')).toHaveTextContent('FW26');
+    expect(screen.queryByRole('button', { name: 'Saisons actuelles' })).toBeNull();
   });
 
   it('opens a dropdown, lists values with counts and reports the choice', () => {

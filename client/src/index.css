@@ -1,3 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* dark mode: default border colour and native controls follow the theme */
+.dark, .dark body { color-scheme: dark; }
+.dark *, .dark ::before, .dark ::after { border-color: #374151; }
